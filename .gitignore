@@ -1,0 +1,45 @@
+# --- Secrets: never commit these (public repo) ---
+*.p8
+*.p12
+*.pfx
+*.pem
+*.key
+*.cer
+*.crt
+*.der
+*.mobileprovision
+*.provisionprofile
+*.keychain
+*.keychain-db
+.env
+.env.*
+!.env.example
+**/Local.xcconfig
+**/secrets/
+AuthKey_*.p8
+
+# --- Rust ---
+/target/
+**/target/
+
+# --- Extension (TypeScript) ---
+node_modules/
+dist/
+*.zip
+*.xpi
+*.crx
+
+# --- iOS / Xcode ---
+xcuserdata/
+DerivedData/
+*.xcuserstate
+build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# --- Editors / OS ---
+.DS_Store
+.idea/
+.vscode/
+*.swp
