@@ -87,6 +87,19 @@ Once per computer: `passkid` shows a QR code, the phone scans it, both sides exc
 - Apple Developer Program, US$99 per year: needed for push notifications and for keeping the app on a phone.
 - Relay: a free hosting tier is enough for one person.
 
+### Sideloading
+
+Installing PassKi with a sideloading app signed by a free Apple ID:
+
+| Need | With sideloading only | Why |
+|---|---|---|
+| Browser entitlement to use iCloud Keychain passkeys (option B) | Not possible | Apple grants this managed entitlement per app after a request that requires a paid membership. iOS enforces it; re-signing can't add it. |
+| Push notifications | Not possible directly, avoidable | Free teams can't use APNs. The free ntfy app can show the notification instead; its tap opens PassKi through a link carrying only a random request id. |
+| Secure Enclave keys and Face ID (option C) | Works | Standard app features. |
+| Keeping the app installed | Works with care | Re-signed every 7 days. Re-signing under a different team cuts the app off from its keychain items, so every site needs a backup sign-in method. |
+
+Sideloading makes option C free; option B still requires the paid program.
+
 ## References
 
 - [Preparing your app to be the default browser](https://developer.apple.com/documentation/xcode/preparing-your-app-to-be-the-default-browser)
